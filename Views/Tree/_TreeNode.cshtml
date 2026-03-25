@@ -1,0 +1,36 @@
+@model Arbor.Presentation.ViewModels.ItemTreeNodeViewModel
+
+@{
+    var children = Model.Children ?? new System.Collections.Generic.List<Arbor.Presentation.ViewModels.ItemTreeNodeViewModel>();
+}
+
+<li class="mb-2">
+    <div class="d-flex align-items-center">
+        @if (children.Count > 0)
+        {
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary me-2 toggle-children"
+                    data-target="children-@Model.Id"
+                    title="Expand/Collapse">
+                -
+            </button>
+        }
+        else
+        {
+            <span class="me-2" style="width: 31px;"></span>
+        }
+
+        <span><strong>@Model.Name</strong> <span class="text-muted">(Weight: @Model.Weight)</span></span>
+    </div>
+
+    @if (children.Count > 0)
+    {
+        <ul id="children-@Model.Id" class="list-unstyled ms-4 mt-2 border-start ps-3">
+            @foreach (var child in children)
+            {
+                @await Html.PartialAsync("_TreeNode", child)
+            }
+        </ul>
+    }
+</li>
+

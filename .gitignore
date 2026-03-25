@@ -1,0 +1,24 @@
+## .NET
+bin/
+obj/
+
+## Visual Studio
+.vs/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+## Visual Studio Code
+.vscode/
+
+## ReSharper
+*.resharper.user
+
+## OS / misc
+Thumbs.db
+Desktop.ini
+

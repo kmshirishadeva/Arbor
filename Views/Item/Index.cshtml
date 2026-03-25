@@ -1,0 +1,58 @@
+@model Arbor.Presentation.ViewModels.ItemIndexViewModel
+
+@{
+    ViewData["Title"] = "Items";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Items</h1>
+    <a asp-action="Create" class="btn btn-primary">Create Item</a>
+</div>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="input-group">
+        <input class="form-control"
+               name="searchTerm"
+               value="@Model.Search.SearchTerm"
+               placeholder="Search by name..." />
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+        <a asp-action="Index" class="btn btn-light">Clear</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Weight</th>
+                <th>Parent</th>
+                <th style="width: 220px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Items.Count == 0)
+        {
+            <tr>
+                <td colspan="4" class="text-muted">No items found.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Weight</td>
+                    <td>@(item.ParentName ?? (item.ParentId.HasValue ? item.ParentId.ToString() : "Root"))</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger ms-2">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
+

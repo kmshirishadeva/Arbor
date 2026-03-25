@@ -1,0 +1,41 @@
+@model Arbor.Presentation.ViewModels.ItemTreeViewModel
+
+@{
+    ViewData["Title"] = "Tree View";
+}
+
+<h1 class="h3 mb-3">Items Tree</h1>
+
+@if (Model?.RootNodes == null || Model.RootNodes.Count == 0)
+{
+    <div class="alert alert-info">No items available to display.</div>
+}
+else
+{
+    <div class="tree-container border rounded p-3 bg-light">
+        <ul class="list-unstyled tree-root">
+            @foreach (var node in Model.RootNodes)
+            {
+                @Html.Partial("_TreeNode", node)
+            }
+        </ul>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            document.querySelectorAll('.toggle-children').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const targetId = button.getAttribute('data-target');
+                    const target = document.getElementById(targetId);
+                    if (!target) return;
+
+                    const isHidden = target.classList.toggle('d-none');
+                    button.textContent = isHidden ? '+' : '-';
+                });
+            });
+        })();
+    </script>
+}
+

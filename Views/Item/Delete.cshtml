@@ -1,0 +1,37 @@
+@model Arbor.Presentation.ViewModels.ItemDeleteViewModel
+
+@{
+    ViewData["Title"] = "Delete Item";
+}
+
+<h1 class="h3 mb-3">Delete Item</h1>
+
+<div class="alert alert-warning">
+    This action cannot be undone.
+</div>
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Weight</dt>
+    <dd class="col-sm-9">@Model.Weight</dd>
+
+    <dt class="col-sm-3">Parent</dt>
+    <dd class="col-sm-9">@(!Model.ParentId.HasValue ? "Root" : Model.ParentId.Value.ToString())</dd>
+
+    <dt class="col-sm-3">Children</dt>
+    <dd class="col-sm-9">@Model.HasChildren ? "Yes" : "No"</dd>
+</dl>
+
+<form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger" @(Model.HasChildren ? "disabled" : "")>Delete</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
+
